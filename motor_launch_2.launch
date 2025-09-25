@@ -1,0 +1,19 @@
+<launch>
+  <node name="motor_control" pkg="motor_control" type="ros_motor_v3.py" output="screen">
+    <param name="port" value="/dev/ttyUSB0"/>
+    <param name="vel_gain" value="38"/>
+    <param name="omg_gain" value="10"/>
+
+    <!-- 幾何（若填整體長寬，請把 ros_motor_v3 的 create_H 改成 0.5*(L+W)） -->
+    <param name="car_size_x" value="0.85"/>
+    <param name="car_size_y" value="1.05"/>
+    <param name="wheel_radius" value="0.34"/>
+
+    <!-- 里程計 -->
+    <param name="poll_hz" value="50.0"/>
+    <param name="odom_frame" value="odom"/>
+    <param name="base_frame" value="base_link"/>
+
+    <param name="motor_ids" value="[1]"/><rosparam param="motor_ids">[1, 2, 3, 4]</rosparam>
+  </node>
+</launch>
